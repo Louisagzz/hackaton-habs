@@ -1,0 +1,2 @@
+# Compatibility entrypoint; use requirements.txt for the complete pinned environment.
+-r requirements.txt
