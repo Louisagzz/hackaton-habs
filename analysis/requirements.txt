@@ -1,0 +1,5 @@
+-r ../requirements.txt
+statsmodels==0.15.0
+scikit-learn==1.9.1
+matplotlib==3.10.8
+av==19.0.2
