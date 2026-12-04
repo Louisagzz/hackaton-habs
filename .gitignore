@@ -23,3 +23,35 @@ __pycache__/
 *.mp4
 *.avi
 *.mov
+
+# Local credentials, checkpoints, research outputs and machine-specific tools.
+.env
+.env.*
+!.env.example
+credentials.json
+credentials.*.json
+*.pem
+*.key
+/checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+/outputs/
+/reports/
+/.codex/
+/AGENTS.md
+/RTK.md
+
+# Machine-specific operations and restricted research products.
+/watch_*
+/scripts/development/habs_gpu_handoff.py
+*.npy
+*.npz
+*.joblib
+*.pkl
+*.pickle
+*.parquet
+*_internal.csv
+*_internal.json
+*.bdf.record_map
