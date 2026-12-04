@@ -6,6 +6,8 @@ import json
 import sys
 from itertools import combinations
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import matplotlib
 matplotlib.use("Agg")
@@ -231,7 +233,8 @@ def main():
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         manifest["inputs"].append({"path": path.as_posix(), "bytes": path.stat().st_size, "sha256": digest})
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    lines = ["# Phase 1: dataset audit and exploratory analysis", "", "Local audit date: 2026-11-15. CPU only; no dataset downloads or model training.", "", "## Observed input availability", ""]
+    audit_date = datetime.now(ZoneInfo("Europe/Paris")).date().isoformat()
+    lines = ["# Local sample audit and available training-table EDA", "", f"Local audit date: {audit_date}. CPU only; no dataset downloads or model training.", "", "## Observed input availability", ""]
     for name, result in tables.items():
         lines.append(f"- `{name}`: {json.dumps(result, ensure_ascii=True)}")
     lines += ["", f"Observed signal files: {sum(s['signal_present'] for s in segments)}. Metadata-described missing segments: {sum(not s['signal_present'] for s in segments)}.", "", "## Signal findings", "", "| Version | Task | Channels EEG/ECG/GSR/Resp | Valid samples | Last sample (s) | Storage duration (s) |", "|---|---|---|---:|---:|---:|"]
