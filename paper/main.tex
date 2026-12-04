@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\title{Can a viewer panel's physiology pre-test the emotional impact of a video?\\[2pt]
+\large Variance decomposition, reliability ceilings and an out-of-sample test on the HABS multimodal dataset}
+\author{Team 11 --- Louis Agazzi, Muhammad Qaisar, Ilyes Sais, Moncef Azzouz\\
+\small HABS Neuro-AI Hackathon 2026, Universit\'e Paris-Saclay --- mentor: Andrew Jeyathasan}
+\date{Draft of 4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neuromarketing services propose to pre-test advertisements by recording the physiology of a small viewer panel.
+Whether panel physiology tells us more about the emotional impact of a video than its low-level sensory properties
+already do is rarely tested out of sample. We write each rating as $a_{ij}=\mu+v_j+p_i+\varepsilon_{ij}$, where the
+video effect $v_j=s_j+e_j$ is split into a sensory part $s_j$ and an emotional-content part $e_j$, and ask two questions.
+Level~1: does the mean physiology of a panel predict the mean arousal and valence of videos from unseen themes beyond
+luminance, motion and loudness? Level~2: does the physiology of one trial predict the residual $\varepsilon_{ij}$ of an
+unseen viewer? On 27\,221 rated trials (317 participants, 252 videos in 84 themes), crossed random-effects models
+attribute 31.5\% of arousal variance and 74.0\% of valence variance to the video, 10.3\% and 1.6\% to the viewer, and
+the rest to the residual. Video means are highly reliable (split-half Spearman--Brown 0.976 for arousal, 0.995 for
+valence), and the reliability of a panel of $n$ viewers follows the curve $\sigma_v^2/(\sigma_v^2+\sigma_\varepsilon^2/n)$
+predicted by the model: about 7 viewers give a reliability of 0.8 for arousal, 2 for valence. These figures set the
+ceiling and the target of the main test. We specify that test in advance (ridge models with sensory features, physiology,
+or both, cross-validated across video themes, with permutation tests, a theme bootstrap and a pupil-versus-luminance
+control) and validate the full pipeline on nine participants; the run on all 596 recordings is the next step.
+\end{abstract}
+
+\section{Introduction}
+A company that wants to know whether an advertisement will move its audience can ask a panel to rate it, or record the
+panel's physiology while they watch. The second option is only worth its cost if physiology carries information about
+the emotional impact that a cheaper measure would miss. Two traps make this question harder than it looks. First,
+physiology reacts to the stimulus itself: the pupil constricts when the screen brightens, skin conductance and heart
+rate respond to loud sounds and fast motion. A model can therefore predict ratings from physiology only because both
+follow the sensory properties of the video, which an automatic analysis of the file would capture for free. The useful
+question is incremental: does physiology predict emotional impact \emph{beyond} sensory properties? Second, what any
+panel-level predictor can achieve is bounded by how much of a rating belongs to the video rather than to the viewer or
+the moment, and by how reliable a panel mean is.
+
+We address both traps with one additive model (Section~\ref{sec:model}). Step~0 measures the share of rating variance
+that is a property of the video and the reliability of video means as a function of panel size, which gives the target
+and the ceiling of the main analysis. Level~1, the main question, matches the pre-testing use case: predict the mean
+arousal and valence of videos from unseen themes from the panel's mean physiology, and compare models using sensory
+features only (S), physiology only (P) and both (S+P). Level~2 asks whether a viewer's physiology on a trial predicts how
+their rating departs from what the video and their own rating habits predict. This draft reports Step~0 on the full
+ratings table, describes the complete pipeline, and states the decision rules fixed before the full physiological run.
+
+\section{Methods}
+\subsection{Data}
+We use the HABS multimodal EEG emotion dataset (protocol \emph{PerfumFemme2025})~\cite{habs}. In the emotion-video task
+each participant watched 36 short clips per session; each clip lasted about 10\,s (median trial duration 10.25\,s between
+the start and end markers) and was followed by a rating of valence and arousal on a continuous 1--9 scale. The labelled
+table contains 27\,221 rated trials from 317 participants in five cohorts (one to three sessions each; 29 further
+participants are held out without ratings), for 252 videos grouped in 84 themes of three videos each. Each video was
+rated by 15 to 281 viewers (median 96.5). We use the preprocessed recordings: 62 EEG channels (0.5--48\,Hz, average
+reference, ICA-cleaned), ECG, respiration, skin conductance (GSR) at 1000\,Hz, and pupil diameter from a Pupil Labs
+eye tracker at about 166\,Hz, aligned to the EEG clock with the record map. There are 596 emotion-video recordings.
+
+\subsection{Model and notation}\label{sec:model}
+Let $a_{ij}$ be the rating (arousal or valence, analysed separately) given by viewer $i$ to video $j$. We write
+\begin{equation}
+a_{ij}=\mu+v_j+p_i+\varepsilon_{ij},\qquad v_j=s_j+e_j,
+\label{eq:model}
+\end{equation}
+where $\mu$ is the grand mean; $v_j\sim(0,\sigma_v^2)$ is the video effect, the part of the rating shared by all viewers
+of video $j$; $p_i\sim(0,\sigma_p^2)$ is the viewer effect, a person's tendency to rate high or low; and
+$\varepsilon_{ij}\sim(0,\sigma_\varepsilon^2)$ is the residual, which mixes the viewer-specific reaction to this video, the
+state of the moment and measurement noise. The video effect is split into $s_j$, the part explained by the sensory
+features $\mathbf{S}_j\in\mathbb{R}^6$ of the video (luminance, motion, loudness; Section~\ref{sec:sensory}), and $e_j$,
+the remaining emotional content. For each trial we compute a vector of $K=17$ physiological features $\mathbf{x}_{ij}$
+(Section~\ref{sec:physio}); $\mathbf{z}_{ij}$ denotes the same features standardised within viewer $i$ (z-scored over that
+viewer's trials), and $\bar{\mathbf{x}}_j$ the mean of $\mathbf{z}_{ij}$ over the viewers of video $j$, the ``panel
+physiology'' of video $j$. Likewise $\bar{a}_j$ is the mean over viewers of the within-viewer z-scored rating, the
+emotional impact of video $j$ that the panel reports.
+
+\subsection{Step 0: variance decomposition and reliability of video means}
+We fit Eq.~\ref{eq:model} without the split of $v_j$ as a linear mixed model with crossed random intercepts for video and
+viewer, by restricted maximum likelihood (statsmodels MixedLM~\cite{statsmodels}), and report the shares
+$\sigma_v^2/\sigma^2_{\mathrm{tot}}$ and $\sigma_p^2/\sigma^2_{\mathrm{tot}}$ with
+$\sigma^2_{\mathrm{tot}}=\sigma_v^2+\sigma_p^2+\sigma_\varepsilon^2$. As checks we report the in-sample $\eta^2$ of video
+identity (share of variance explained by video means, on raw and viewer-centred ratings) and the out-of-sample $R^2$
+obtained when the rating of a new viewer is predicted by the video mean of other viewers (5-fold cross-validation by
+viewer). Reliability of video means is estimated on viewer-centred ratings: for each video the viewers are split at random
+into two halves, the two half-means are correlated across videos ($r$), and the Spearman--Brown formula
+$\rho=2r/(1+r)$~\cite{spearman,brown} gives the reliability of the full-panel mean (200 random splits). For the panel-size
+curve we keep the videos with at least 80 viewers, draw two disjoint panels of $n$ viewers per video
+($n\in\{1,2,3,5,8,10,15,20,30,40\}$, 200 draws) and correlate the two panel means across videos. Under
+Eq.~\ref{eq:model} this correlation is $\rho(n)=\sigma_v^2/(\sigma_v^2+\sigma_\varepsilon^2/n)$ for viewer-centred ratings
+($\sigma_\varepsilon^2$ replaced by $\sigma_p^2+\sigma_\varepsilon^2$ for raw ratings), and the panel size needed for a
+target reliability $\rho^\ast$ is $n^\ast=\rho^\ast/(1-\rho^\ast)\cdot\sigma_\varepsilon^2/\sigma_v^2$.
+
+\subsection{Sensory features of the videos}\label{sec:sensory}
+Trials last about 10.25\,s while the video files last 10 to 50\,s, so we assume that the first 10.25\,s were shown and
+compute all features on that part. Frames are converted to $64\times36$ grey-level images with values in $[0,1]$.
+\emph{Luminance}: mean over frames of the mean pixel value ($\mathrm{lum\_mean}$) and standard deviation over frames
+($\mathrm{lum\_sd}$). \emph{Motion}: mean absolute difference between consecutive frames, averaged over the clip
+($\mathrm{motion\_mean}$) and its 95th percentile ($\mathrm{motion\_peak}$). \emph{Loudness}: the sound track is
+resampled to 16\,kHz mono; root-mean-square level of the whole clip in dB full scale ($\mathrm{loud\_mean}$) and level of
+the loudest 100-ms window ($\mathrm{loud\_peak}$).
+
+\subsection{Physiological features of each trial}\label{sec:physio}
+Each trial runs from the video onset $t_0$ to its offset $t_1$; the baseline is $[t_0-2\,\mathrm{s},t_0)$.
+\emph{Heart (beat timing only, since the ECG amplitude scale is not physiological)}: ECG band-passed 5--20\,Hz
+(second-order Butterworth, zero phase), rectified and smoothed (80\,ms); beats are envelope peaks at least 0.4\,s apart
+with a prominence above the trial standard deviation; inter-beat intervals outside 0.4--1.5\,s are discarded and trials
+with fewer than six valid intervals are dropped. Features: median heart rate, heart-rate change (second half minus first
+half of the trial) and standard deviation of inter-beat intervals. \emph{Skin conductance}: GSR converted from
+$\mu$V to $\mu$S with the device calibration table; response $=$ signal minus baseline mean; features: mean response from
+$t_0+2$\,s to $t_1$, peak response and slope of a linear fit; trials whose signal is flat (more than half of successive
+differences equal to zero) are dropped. \emph{Respiration}: band-passed 0.1--1\,Hz; breaths are peaks at least 1.5\,s
+apart; features: rate (60 over the median breath interval in $[t_0-2,t_1+2]$\,s) and amplitude (standard deviation over
+the trial). \emph{Pupil}: mean of both eyes, values outside 1--9\,mm removed, samples placed on the EEG clock with the
+effective sampling rate and onset of the record map; features: mean diameter over $[t_0+1\,\mathrm{s},t_1)$ minus the
+baseline mean, and the mean diameter itself; trials with less than half valid samples are dropped. \emph{EEG}: Welch
+spectra (2-s windows, 50\% overlap) of 12 channels over $[t_0,t_1)$; log$_{10}$ power in theta (4--8\,Hz), alpha
+(8--13\,Hz) and beta (13--30\,Hz) averaged over a frontal (AF3, AF4, F3, Fz, F4) and a posterior (P3, Pz, P4, PO3, PO4,
+O1, O2) group, and frontal alpha asymmetry $\ln\alpha_{F4}-\ln\alpha_{F3}$~\cite{allen}. Missing values are imputed with
+the training-fold median inside each model.
+
+\subsection{Level 1: panel physiology and the emotional impact of unseen videos}
+The unit of analysis is the video. We fit ridge regressions~\cite{hoerl} that predict $\bar{a}_j$ from $\mathbf{S}_j$
+(model S), from $\bar{\mathbf{x}}_j$ (model P) or from both (model S+P); features are standardised and the penalty is
+chosen among 25 values in $[10^{-2},10^{4}]$ by efficient leave-one-out cross-validation inside each training fold.
+Performance is the out-of-sample $R^2=1-\sum_j(\bar{a}_j-\hat{a}_j)^2/\sum_j(\bar{a}_j-\langle\bar{a}\rangle)^2$ of
+predictions pooled over a 10-fold cross-validation in which the three videos of a theme are always in the same fold, so
+that each prediction concerns a theme never seen in training. The quantity of interest is
+$\Delta R^2=R^2_{\mathrm{S+P}}-R^2_{\mathrm{S}}$. Significance is assessed by permutation (1000 permutations,
+scikit-learn~\cite{sklearn}): for S and P the rows of the feature block are shuffled across videos; for $\Delta R^2$ only
+the physiology block is shuffled, which keeps the sensory information intact~\cite{nichols}. Uncertainty is given by
+2000 bootstrap resamples of whole themes. The ceiling is the split-half reliability of $\bar{a}_j$ in the same panel: no
+predictor can exceed it in $R^2$ on average. Because pupil size depends on screen luminance~\cite{bradley}, we report the
+correlation across videos between pupil features and $\mathrm{lum\_mean}$ and refit model P without the pupil.
+
+\subsection{Level 2: individual residuals}
+For a test viewer $i$, the target is the residual of Eq.~\ref{eq:model},
+$\hat{\varepsilon}_{ij}=(a_{ij}-\bar{a}_{i\cdot})-(\hat{v}_j-\langle\hat{v}\rangle_i)$, where $\bar{a}_{i\cdot}$ is the
+viewer's mean rating, $\hat{v}_j$ the mean viewer-centred rating of video $j$ among training viewers only, and
+$\langle\hat{v}\rangle_i$ the mean of $\hat{v}_j$ over the videos rated by $i$. The predictors are the viewer's
+standardised physiology minus the mean of training viewers for the same video,
+$\mathbf{r}_{ij}=\mathbf{z}_{ij}-\bar{\mathbf{z}}_j^{\mathrm{train}}$, so that only the person-specific part of the
+reaction is used. A ridge model is evaluated with a 10-fold cross-validation by viewer (every test viewer is unseen);
+we report the pooled $R^2$ and correlation, the median within-viewer correlation, and a permutation test in which
+targets are shuffled within each viewer (1000 permutations).
+
+\subsection{Pre-specification and reproducibility}
+All windows, features, penalty grids and fold definitions above were fixed before any physiological result on the full
+dataset was seen; nothing is tuned on held-out themes or viewers. Feature extraction is one function of the repository
+(\texttt{process.py}) that runs on the HABS GPU platform in shards of less than one hour; every analysis is a short
+script, and all numbers of this paper are regenerated by the commands in \texttt{analysis/README.md}.
+
+\section{Results}
+\subsection{Step 0: how much of a rating is the video?}
+Table~\ref{tab:step0} and Figure~\ref{fig:shares} give the decomposition. The video explains 31.5\% of arousal variance
+and 74.0\% of valence variance; the viewer explains 10.3\% and 1.6\%; the residual, 58.1\% and 24.3\%. The three
+estimates of the video share agree (REML share, in-sample $\eta^2$, and $R^2$ for unseen viewers), and they reproduce the
+32\% and 74\% reported in our exploratory analysis. Valence is therefore mostly a property of the video, whereas most of
+the arousal variance is specific to a viewer and a moment, which leaves more room for Level~2 in arousal.
+
+Video means are nonetheless very reliable with the panels of this dataset (about 108 viewers per video): split-half
+reliability 0.976 for arousal and 0.995 for valence. Figure~\ref{fig:panel} shows that the reliability of a panel mean
+follows the curve predicted from the variance components without any fitting: 0.36 for one viewer, 0.74 for five and
+0.85 for ten in arousal; 0.77 for one viewer and 0.94 for five in valence. A reliability of 0.8 needs about 7 viewers for
+arousal and 2 for valence. Centring ratings within viewer helps little, because the viewer effect is small. For Level~1
+this means that the target $\bar{a}_j$ is measured almost without noise: the ceiling of $R^2$ is close to 1, so a low
+$R^2$ will reflect the predictors, not the target.
+
+\begin{table}[t]
+\centering
+\caption{Step 0 on the full ratings table (27\,221 rated trials). Shares are from the crossed random-effects model;
+the panel size for a reliability of 0.8 uses viewer-centred ratings.}
+\label{tab:step0}
+\small
+\input{tables/step0.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_variance_shares.pdf}
+\caption{Share of rating variance explained by the video ($v_j$), the viewer ($p_i$) and the residual
+($\varepsilon_{ij}$), from a linear mixed model with crossed random intercepts fitted by REML.}
+\label{fig:shares}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_panel_reliability.pdf}
+\caption{Reliability of the mean rating of a panel of $n$ viewers, measured as the correlation across videos between two
+disjoint panels (points: mean of 200 draws, bars: 95\% interval; 172 videos with at least 80 viewers). Dashed lines: the
+curve $\sigma_v^2/(\sigma_v^2+\sigma^2/n)$ predicted from the variance components, with $\sigma^2=\sigma_\varepsilon^2$
+for viewer-centred and $\sigma_p^2+\sigma_\varepsilon^2$ for raw ratings. Dotted line: reliability 0.8.}
+\label{fig:panel}
+\end{figure}
+
+\subsection{Pipeline validation on nine participants}
+The full pipeline ran on the nine recordings available locally (P001 and eight cohort-1 participants, 323 trials,
+about one second per recording) and on 17 videos. With 17 videos rated by a median of five viewers, the Level~1 models
+cannot be interpreted (cross-validated $R^2$ values are negative or close to zero); the run only checks that every step
+works. One check
+is informative: across the 17 videos, the baseline-corrected pupil diameter correlates negatively with video luminance
+($r=-0.49$, $p=0.047$), as the pupillary light reflex predicts, which supports the alignment of the pupil stream and
+the sensory features, and confirms that the luminance control is necessary.
+
+\section{Expected results and decision rules}
+The following rules are fixed before the full run. (i) Level~1 is supported for a rating if $R^2_{\mathrm{P}}>0$ and
+$\Delta R^2=R^2_{\mathrm{S+P}}-R^2_{\mathrm{S}}>0$, each with a permutation $p<0.05$, and if the theme bootstrap interval
+of $\Delta R^2$ excludes zero; $R^2$ values are read against the ceilings of Table~\ref{tab:step0}. (ii) We expect the
+clearest signal for arousal, carried by skin conductance, pupil and heart-rate changes, and a weaker incremental value
+for valence, which is mostly a matter of content and has fewer autonomic correlates; this would make valence the
+harder test of the claim that physiology adds to sensory analysis. (iii) If the pupil carries the P model but loses its
+value once luminance is in the model, we will conclude that it reflects the light reflex rather than emotion.
+(iv) For Level~2 we expect a small $R^2$ for arousal residuals (a few percent), because $\hat{\varepsilon}_{ij}$ also
+contains rating noise, and a value closer to zero for valence. (v) A null result at Level~1, with a tight bootstrap
+interval and a high ceiling, would itself be a useful finding for panel-based pre-testing: it would bound the value
+that physiology adds to an automatic analysis of the video.
+
+\section{Limitations}
+The sensory features are global and low-level: they do not capture faces, text or semantic content, so $e_j$ may still
+contain properties that a richer video model would explain. The clips shown are assumed to be the first 10.25\,s of
+each file. The 10-s windows are short for heart rate and respiration (two to three breaths). Skin conductance is flat or
+saturated in some recordings (29\% of the local trials were dropped). Ratings are given after the clip and mix the
+experience with its memory. Videos were partly chosen to match each participant's expected emotion, so viewers and videos
+are not fully crossed at random. Finally, the stimuli are emotion-eliciting clips rather than advertisements, and the
+panel is the participant pool of one laboratory; transfer to ad pre-testing has to be tested on ads.
+
+\begin{thebibliography}{99}\small
+\bibitem{habs} HABS team. Multimodal EEG emotion dataset (PerfumFemme2025), dataset paper and data release, Hugging Face
+\texttt{HABSteam/multimodal-eeg-emotion}, 2026.
+\bibitem{statsmodels} S. Seabold and J. Perktold. Statsmodels: econometric and statistical modeling with Python.
+\emph{Proc.\ 9th Python in Science Conference}, 2010.
+\bibitem{spearman} C. Spearman. Correlation calculated from faulty data. \emph{British Journal of Psychology}, 3:271--295, 1910.
+\bibitem{brown} W. Brown. Some experimental results in the correlation of mental abilities. \emph{British Journal of
+Psychology}, 3:296--322, 1910.
+\bibitem{allen} J.~J.~B. Allen, J.~A. Coan and M. Nazarian. Issues and assumptions on the road from raw signals to
+metrics of frontal EEG asymmetry in emotion. \emph{Biological Psychology}, 67:183--218, 2004.
+\bibitem{hoerl} A.~E. Hoerl and R.~W. Kennard. Ridge regression: biased estimation for nonorthogonal problems.
+\emph{Technometrics}, 12:55--67, 1970.
+\bibitem{sklearn} F. Pedregosa et al. Scikit-learn: machine learning in Python. \emph{Journal of Machine Learning
+Research}, 12:2825--2830, 2011.
+\bibitem{nichols} T.~E. Nichols and A.~P. Holmes. Nonparametric permutation tests for functional neuroimaging: a primer
+with examples. \emph{Human Brain Mapping}, 15:1--25, 2002.
+\bibitem{bradley} M.~M. Bradley, L. Miccoli, M.~A. Escrig and P.~J. Lang. The pupil as a measure of emotional arousal
+and autonomic activation. \emph{Psychophysiology}, 45:602--607, 2008.
+\end{thebibliography}
+
+\end{document}

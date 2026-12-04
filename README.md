@@ -1,5 +1,8 @@
 # HABS Neuro-AI Hackathon
 
+> **Team 11 — Question 1: does a viewer panel's physiology pre-test the emotional impact of a video?**
+> Code, results and how to reproduce them: [analysis/README.md](analysis/README.md). Paper draft: [paper/main.tex](paper/main.tex).
+
 **Build advanced AI models on real EEG data and contribute to the next generation of neurotechnology.**
 
 Université Paris-Saclay · 2–30 November 2026 · [hackathon.habs.ai](https://hackathon.habs.ai/)
