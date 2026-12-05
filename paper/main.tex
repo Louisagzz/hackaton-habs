@@ -1,105 +1,107 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=2cm]{geometry}
+\usepackage[margin=1.95cm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
-\title{Can a viewer panel's physiology pre-test the emotional impact of a video?\\[3pt]
-\large Held-out video themes and cross-day individual ratings in HABS}
+\newcommand{\repo}{https://github.com/Louisagzz/hackaton-habs/tree/integration/team11-final}
+\title{What Does Physiology Add?\\[3pt]
+\large Sensory-controlled population prediction and cross-day individual ratings in HABS}
 \author{Team 11 --- Louis Agazzi, Muhammad Qaisar, Ilyes Sais, Moncef Azzouz}
 \date{5 December 2026}
 \begin{document}
 \maketitle
-
 \begin{abstract}
-We tested whether physiology improves prediction of subjective ratings after video viewing in HABS. Level~1 predicts mean arousal and valence for unseen video themes. On 244 videos across 84 themes, adding panel physiology to audiovisual features lowered arousal MAE from 0.936 to 0.885, a difference of $-0.051$ with simultaneous 95\% interval $[-0.123,+0.022]$. The experiment did not establish incremental physiological value for valence or arousal. Level~2 predicts later-day individual arousal beyond stimulus expectations and ten previous-day ratings. On 61 participants and 2,416 matched queries, rest EEG scored 1.571220 MAE compared with 1.572667 for ratings. The simultaneous difference interval was $[-0.01150,+0.00861]$. The six-phase Level~2 study did not establish incremental physiological value. The two levels distinguish rating agreement on familiar videos from prediction on unseen themes and personalized prediction across days.
+We tested whether physiology improves predictions of subjective responses beyond audiovisual features and individual rating history. At Level~1 we held out video themes. Across 244 videos and 84 themes, adding panel physiology lowered arousal MAE from 0.936 to 0.885, a difference of $-0.051$ with simultaneous 95\% interval $[-0.123,+0.022]$. Valence showed no established gain. At Level~2 we tested Cross-Day Residual Adaptation (CDRA) on a reserved holdout, then studied rest and evoked corrections in six development phases. In the final phase, ratings alone scored 1.572667 versus 1.571220 for rest EEG, with simultaneous interval $[-0.01150,+0.00861]$. Neither experiment established incremental physiological value. The principal contributions are a two-level matched evaluation, a cross-day calibration formulation and evidence on recording-session information and benchmark selection bias.
 \end{abstract}
 
-\section{Introduction}
-Video-viewing physiology contains responses to both the stimulus and the viewer. Prior multimodal work combined EEG, peripheral physiology and stimulus features~\cite{deap}. Participant identity can also influence EEG evaluations~\cite{identity}. Brightness, visual change, and audio level can drive sensory responses. A physiology predictor should therefore be compared with a sensory baseline at the population level. At the individual level, stimulus expectation and previous ratings already account for part of the predictable variation. These are different prediction tasks with different held-out units.
+\section{Why two prediction levels?}
+Panel EEG can anticipate audience preferences~\cite{audience}, while multimodal benchmarks have combined physiology and stimulus information~\cite{deap}. High scores can reflect participant or stimulus structure~\cite{identity}. We ask how much physiology adds once information already available to each user is included. Level~1 is a population pretest for a clip from an unseen theme, with physiology available from a viewing panel. Level~2 predicts a held individual's rating on a later day under a fixed calibration budget. Their held-out units and outcomes differ, so their absolute errors cannot be compared directly.
 
-Following the original Team~11 model, write a rating as $a_{ij}=\mu+v_j+p_i+\varepsilon_{ij}$ for viewer $i$ and video $j$. The video term can contain measured sensory influences, other stimulus characteristics, and semantic content. The viewer term represents a systematic rating tendency. Session shifts and trial-specific deviations can also enter the remainder. These data do not uniquely identify causal pathways or an exclusively emotional residual.
-
-\section{Release-wide rating structure}
-The ratings-only analysis used 27,221 rated rows from 317 IDs on 252 videos. We reproduced the crossed-intercept REML table and equal-viewer split-half analysis. The unadjusted video fractions of 31.5\% and 74.0\% differ slightly from the cohort-adjusted 31.58\% and 74.15\% because cohort means are an explicit fixed effect in the latter variance model. The fractions describe the modeled release population. Full-panel Spearman--Brown reliability was 0.976 for arousal and 0.995 for valence using retrospective viewer centering and within-video disjoint halves. Sampling viewer units independently per video does not produce two globally disjoint viewer panels. The model-based 7.4 and 1.3 viewer estimates for reliability 0.8 assume exchangeable ratings with independent within-panel errors, homogeneous residual variance and viewer centering. They give a design reference, with no universal predictive ceiling across targets and samples.
-
-\begin{figure}[ht]
+\begin{figure}[h]
 \centering
-\includegraphics[width=.72\linewidth]{fig1_variance_shares.pdf}
-\caption{Release-wide crossed-intercept decomposition of subjective ratings. These are in-model variance fractions, separate from the held-out Level~1 prediction performance.}
+\includegraphics[width=.94\linewidth]{two_level_framework.pdf}
+\caption{The Team~11 two-level framework. Physiology is an incremental predictor against a task-specific reference. Neither contrast isolates a causal or exclusively emotional signal.}
 \end{figure}
-
-\section{Level 1 methods}
-An authorized pinned development corpus supplied 226 recordings from 108 IDs. All 74 originally reserved IDs were excluded. We verified all 256 catalog MP4s by digest. Six sensory variables summarize opening 10.25~s grayscale intensity and its across-frame variation, average and 95th-percentile frame difference, and mean and peak digital RMS audio level. The marker-defined duration supports an approximate analysis window but does not establish exact source-media seek or playback offsets. We repeat the analysis using an 8~s opening window. These variables are neither calibrated luminance nor perceived loudness.
-
-Physiology uses an audited 1--9~s onset window. The primary panel uses cached EEG log power and respiration. A sensitivity uses the regional EEG summary from the original Team~11 implementation on rechecked windows and compares it with cached EEG on identical complete GSR support. The GSR features retain existing calibration and quality filters. Gaze, pupil and unverified ECG were excluded. Recording-level timing and feature availability were checked before aggregation.
-
-We averaged repeated observations within viewer and video before computing equal-viewer means. The primary shared-viewer analysis permits overlap across physiology and rating contributors. The disjoint analysis uses physiology from frozen training IDs and ratings from frozen validation IDs. The target is raw subjective arousal or valence. No complete viewer history normalization enters the prediction. Each video has at least five physiology donors and five rating viewers. Results remain specific to the sampled clip and viewer populations.
-
-The four models are fold mean (B0), audiovisual (S), panel physiology (P), and audiovisual plus physiology (S+P). Five outer theme-disjoint folds evaluate prediction on unseen themes. Three inner theme-grouped folds select ridge regularization. Imputation and scaling fit within their respective training folds. We resampled whole themes in paired bootstrap draws. Primary simultaneous intervals cover combined-minus-sensory differences for two metrics and two outcomes. Fixed-prediction intervals do not capture new-panel or retraining uncertainty. A marginal permutation of physiological features would break their dependence on audiovisual properties and cannot by itself test incremental value conditional on those properties. We prioritize paired intervals.
-
-\section{Level 1 results}
-\input{tables/results_level1.tex}
-
-\begin{table}[ht]
-\centering
-\input{tables/level1.tex}
-\caption{Primary matched theme-held-out comparison. MAE and RMSE are in raw rating points.}
-\end{table}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\linewidth]{level1_sensitivity.pdf}
-\caption{Combined-minus-audiovisual MAE. Negative values favor combined features. Primary intervals are simultaneous; sensitivity intervals are pointwise theme-clustered intervals. Five- and ten-donor panels use the same video identities.}
-\end{figure}
-
-Arousal favored the combined model in several diagnostic contrasts, including the disjoint-viewer point estimate, but the primary simultaneous intervals included zero. Restricting the same clips to five or ten donors removed the favorable arousal point estimate and increased valence MAE relative to the audiovisual reference. Each donor count used one deterministic subset, so the comparison does not establish a general panel-size response. All four primary valence models had negative held-out $R^2$, even though viewers agreed well on familiar videos in the ratings-only analysis.
 
 \clearpage
-\section{Level 2: individual prediction across days}
-The target is a 1--9 individual arousal rating on day~2. The stimulus reference uses fold-fit video and theme means with shrinkage. The ratings reference adds the mean tendency estimated from ten day~1 residuals, shrunk toward zero. Phase~6 used three outer participant folds with one inner holdout per fold. All conditions used the same 61 held participants and 2,416 queries. The models separated a rest-based session correction from an evoked correction for the current trial. The latter used the completed trial window and earlier completed windows. Query outcomes were used only for scoring. Participant-macro MAE averages each person's errors before averaging across people.
+\section{Level 1: population response beyond audiovisual features}
+\textbf{Ratings and quality.} The HABS release~\cite{habs} analysis used 27,221 rated observations from 317 IDs across 252 videos. Crossed random intercepts attributed 31.5\% of arousal and 74.0\% of valence variance to videos. Cohort-adjusted estimates were 31.58\% and 74.15\%. Retrospective viewer-centered split-half reliability was 0.976 and 0.995. Agreement on familiar clips does not establish prediction on unseen themes. The predictive development corpus used 108 IDs and 226 recordings, excluding all 74 originally reserved IDs. We verified all 256 catalog assets. Audited onset/end markers and quality gates defined an EEG/respiration window of 1--9~s after trial onset. Matched skin-conductance analyses used valid GSR. Gaze, pupil and unverified ECG were excluded.
 
-\begin{table}[ht]
+\textbf{Matched evaluation.} Six measured features describe digital grayscale intensity and variation, mean and peak frame change, and mean and peak audio level. Exact playback offsets were unverified. We measured the opening 10.25~s and tested an 8~s sensitivity. Physiological and raw rating repeats were averaged within viewer and clip before equal-viewer weighting. Each clip had at least five eligible donors and five raters. Four models used identical video rows: fold mean, audiovisual (S), physiology (P) and S+P. Five theme-disjoint outer folds and three theme-grouped inner folds selected regularized ridge models. Scaling and missing-value handling used fitting data only. Whole-theme bootstrap draws paired fixed predictions, with simultaneous bounds across MAE and $R^2$ for both targets.
+
+\begin{table}[h]
+\centering\small
+\input{tables/level1.tex}
+\caption{Primary Level~1 comparison on 244 videos across 84 themes. MAE and RMSE are in raw rating points.}
+\end{table}
+
+\textbf{Results.} Combined minus audiovisual arousal MAE was $-0.051$ with simultaneous 95\% interval $[-0.123,+0.022]$. Held-out $R^2$ improved from 0.159 to 0.227 as a point estimate. Valence MAE went from 2.027 to 2.022, change $-0.005$ $[-0.173,+0.162]$, and all primary valence models had negative held-out $R^2$. The disjoint donor--rater sensitivity retained 201 videos, with arousal change $-0.036$ and pointwise interval $[-0.113,+0.038]$. The arousal estimate favored combined features with both opening windows and matched GSR representations, but the favorable estimate disappeared in the tested five- and ten-donor subsets. One deterministic subset per size cannot establish a panel-size curve.
+
+\clearpage
+\section{Level 2: Cross-Day Residual Adaptation}
+\textbf{CDRA.} Let $s(v)$ be the source-fit expectation shrunk from video to theme to global mean, $g(x)$ the population physiological residual and $z(x)$ the frozen physiological feature or neural embedding. For a held person, $C$ is the earlier-day calibration set and $q$ is a later-day query. The predictor, clipped to $[1,9]$, adds four terms:
+\begin{align}
+\widehat y_q &= s(v_q)+b_C+g(x_q)+(z_q-\bar z_C)^\top w_C, \\
+b_C &= \sum_{i\in C}[y_i-s(v_i)]/(|C|+5), \\
+w_C &= \arg\min_w\sum_{i\in C}[(e_i-\bar e_C)-(z_i-\bar z_C)^\top w]^2+\alpha\lVert w\rVert_2^2,\\[-2pt]
+e_i &= y_i-s(v_i)-g(x_i).
+\end{align}
+The population residual uses leave-one-participant-out stimulus targets within fitting data. The personal slope has no fitted intercept, and regularization is selected before reserved scoring. Frozen adaptive neural V1 uses $\alpha=10$ and ten prior-day examples, giving an offset denominator of 15. No held query rating is used for adaptation. The historical reserved comparison covers 19 IDs and 742 matched queries. Participant-macro MAE was 1.6516 with stimulus, 1.6604 with ratings and 1.6510 with neural CDRA. Its paired change versus ratings was $-0.0094$ $[-0.0490,+0.0340]$. Reliable superiority was not established.
+
+\begin{table}[h]
 \centering\small
 \begin{tabular}{@{}rp{.83\linewidth}@{}}
 \toprule Phase & Contribution \\ \midrule
-1 & Audited timing and signal quality and established the stimulus and ratings references. \\
-2 & Compared EEG architectures on matched later-day queries. \\
-3 & Tested residual shrinkage and cross-context benchmark selection. \\
-4 & Compared spectral, connectivity and frozen EEG representations, including LaBraM~\cite{labram}. \\
-5 & Tested adaptation, rest conditioning and temporal alignment. \\
-6 & Separated resting and evoked corrections with a predefined stopping rule. \\
+1 & Audited timing and signal quality and established stimulus and ratings references. \\
+2 & Compared EEGNet, DeepConvNet, EEG-Conformer, Spectral CNN and TSMMF-inspired encoders with direct and residual objectives (ten historical fits). \\
+3 & Tested shrinkage and cross-context benchmark selection. \\
+4 & Compared spectral/connectivity representations and band and channel ablations. \\
+5 & Compared cached LaBraM~\cite{labram}, attention pooling, partial adaptation and rest conditioning. \\
+6 & Tested separate resting and evoked corrections with a predefined stopping rule. \\
 \bottomrule
 \end{tabular}
-\caption{The six-phase individual study. Results from panels of different sizes or eligibility are kept separate.}
+\caption{The six development phases. Historical reserved and later development estimates are reported separately.}
 \end{table}
 
-Rest conditioning improved several neural comparators in Phase~5. In Phase~6 stimulus alone scored 1.59453 MAE, and ratings scored 1.572667. Rest EEG reached 1.571220, a difference of $-0.001448$ from ratings. Evoked EEG scored 1.57644 and pooled ridge selected zero physiological correction in all folds. The gate required simultaneous upper MAE bounds below $-0.05$ against both stimulus and ratings across five candidates. The best rest-versus-ratings interval was $[-0.01150,+0.00861]$. No candidate met the gate. The source-only folds used a previously studied population, so independent confirmation remains unavailable.
+\textbf{Architecture scope.} The Phase~2 models adapt established encoders. In Phase~5 last-two-block tuning and low-rank updates in the last attention block reused cached earlier LaBraM layers. Rest conditioning improved several neural controls, while no tested candidate established improvement over ratings. The comparison separates improvements in neural design from added value for an informed user.
 
-\begin{figure}[ht]
+\clearpage
+\section{Session information, evaluation bias and stopping}
+\textbf{Session diagnostic.} Past-session normalization reduced same-session retrieval from 47.73\% to 3.93\% in the saved Phase~5 probe. This indicates suppression of a signal used by that readout. Session signatures can reflect physiology, recording conditions or both. The result motivated separating a resting session adjustment from evoked trial variation.
+
+\textbf{External benchmark.} On EmoEEG-MC~\cite{emoeeg}, 54 complete eligible participants supported 48 reconstructed or source-only conditions using differential entropy or PSD, L1 or L2 SVMs, and within-/cross-context comparisons. In a separate converged matched L1 diagnostic (12 IDs), selecting C on scored target trials raised binary accuracy by 13.14 percentage points and seven-class accuracy by 7.66 points. The design illustrates selection bias~\cite{cawley}. Exact original tuning is unresolved, and the broader grid retains convergence and solver caveats.
+
+\textbf{Phase 6.} On 61 participants and 2,416 matched later-day queries, three outer participant folds with one inner holdout each compared five physiological corrections. Fold-fit residual models used pre-video rest or the completed task window and available earlier task windows. The stimulus and ten-previous-rating baselines were common. Ratings scored 1.572667 macro MAE and rest EEG scored 1.571220, change $-0.001448$ $[-0.01150,+0.00861]$. The gate required simultaneous upper bounds below $-0.05$ rating points against both stimulus and ratings. The margin is study-defined. No candidate passed. Further tuning on the same development population could not provide independent confirmation.
+
+\begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{phase6_simultaneous_intervals.pdf}
-\caption{Frozen Phase~6 simultaneous 95\% intervals for MAE differences on identical queries. Negative values favor physiology. The dashed line marks the predefined $-0.05$-point improvement threshold.}
+\caption{Frozen Phase~6 simultaneous 95\% intervals. Negative values favor physiology. The dashed line marks the $-0.05$-point gate.}
 \end{figure}
 
 \clearpage
-\section{Conclusion}
-Audiovisual features are the practical baseline for pretesting population arousal. Combined features showed a favorable arousal estimate, including with separate donor and rating panels, with uncertainty that includes zero. For individual predictions under this protocol, previous ratings remain the supported working baseline. Six sensory summaries cannot isolate semantic or emotional content. Selection into usable panels, shared viewers across video themes and fixed-prediction intervals limit generalization. A prospective follow-up could lock richer sensory predictors, independent donor and rating panels, and a new stimulus catalog before data collection. Repeated same-video ratings on separate days would help distinguish rating noise from session variation in the individual task. The current model evaluation is closed.
+\section{Practical implications and limits}
+Audiovisual measurements are a practical first comparator for population arousal. Adding EEG and respiration gave a favorable but inconclusive estimate. Valence and cross-day individual prediction gave no established incremental advantage. CDRA supplies a structured, auditable calibration test and a historical reserved result. The later development series shows why improved neural controls do not by themselves establish useful physiological information.
 
-\begin{figure}[ht]
+\begin{figure}[h]
 \centering
-\includegraphics[width=.94\linewidth]{level1_primary.pdf}
-\caption{Out-of-sample $R^2$ by model on the Level~1 primary panel. Arousal and valence are separate outcomes, each scored on the same held-out themes.}
+\includegraphics[width=.64\linewidth]{session_retrieval_release.pdf}
+\caption{Same-session retrieval before and after past-session normalization. Point estimates from the frozen Phase~5 diagnostic.}
 \end{figure}
 
-\begin{thebibliography}{9}
-\bibitem{deap} Koelstra et al. DEAP: A Database for Emotion Analysis Using Physiological Signals. \emph{IEEE Transactions on Affective Computing}, 3(1), 18--31, 2012. \href{https://doi.org/10.1109/T-AFFC.2011.15}{doi:10.1109/T-AFFC.2011.15}.
-\bibitem{identity} Pandilova et al. Subject Identity Confounds qEEG Emotion Recognition on DEAP and DREAMER. \emph{Sensors}, 26(17), 5327, 2026. \href{https://doi.org/10.3390/s26175327}{doi:10.3390/s26175327}.
+The six sensory variables omit important low-level and semantic characteristics. Quality selection and shared viewers constrain generalization, and fixed-prediction intervals omit new-panel and retraining uncertainty. Level~1 has no direct donor-panel self-report comparator. At Level~2 there were no usable same-person exact-video cross-day repeats in the reliability analysis, and later phases lacked independent confirmation. A follow-up should lock a new stimulus catalog, richer sensory controls and prospectively separate cohorts. Repeated same-video ratings can help separate session effects from rating variability. The current evaluation is closed.
+
+\noindent\href{https://github.com/Louisagzz/hackaton-habs/tree/integration/team11-final/docs/team_integration}{Repository, reproducibility and contribution audit}
+
+\begin{thebibliography}{9}\small
+\bibitem{habs} HABS. \emph{Multimodal EEG, physiology and eye-tracking during emotional video viewing}. \href{https://huggingface.co/datasets/HABSteam/multimodal-eeg-emotion}{Dataset and terms}.
+\bibitem{audience} Dmochowski et al. Audience preferences are predicted by temporal reliability of neural processing. \emph{Nature Communications}, 2014. \href{https://doi.org/10.1038/ncomms5567}{doi:10.1038/ncomms5567}.
+\bibitem{deap} Koelstra et al. DEAP: A Database for Emotion Analysis Using Physiological Signals. \emph{IEEE Transactions on Affective Computing}, 2012. \href{https://doi.org/10.1109/T-AFFC.2011.15}{doi:10.1109/T-AFFC.2011.15}.
+\bibitem{identity} Pandilova et al. Subject Identity Confounds qEEG Emotion Recognition on DEAP and DREAMER. \emph{Sensors}, 2026. \href{https://doi.org/10.3390/s26175327}{doi:10.3390/s26175327}.
 \bibitem{labram} Jiang, Zhao and Lu. Large Brain Model for Learning Generic Representations with Tremendous EEG Data in BCI. ICLR, 2024. \href{https://arxiv.org/abs/2405.18765}{arXiv:2405.18765}.
-\bibitem{habs} HABS. Multimodal EEG, physiology and eye-tracking during emotional video viewing. \url{https://huggingface.co/datasets/HABSteam/multimodal-eeg-emotion}.
-\bibitem{level2} Team 11. Cross-day prediction of self-reported arousal in HABS. Six-phase scientific consolidation. \href{https://github.com/Louisagzz/hackaton-habs/tree/feature/qaisar-multimodal-eda/docs/research}{Study report and provenance}.
+\bibitem{emoeeg} Xu et al. A Multi-Context Emotional EEG Dataset for Cross-Context Emotion Decoding. \emph{Scientific Data}, 2025. \href{https://doi.org/10.1038/s41597-025-05349-2}{doi:10.1038/s41597-025-05349-2}.
+\bibitem{cawley} Cawley and Talbot. On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. \emph{JMLR}, 2010. \href{https://www.jmlr.org/papers/v11/cawley10a.html}{Permanent article}.
 \end{thebibliography}
 \end{document}

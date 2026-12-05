@@ -132,7 +132,7 @@ def main():
     d=Deck(a.out)
     with TemporaryDirectory() as tm:
         t=Path(tm)
-        for name in ['fig1_variance_shares','level1_primary','level1_sensitivity','phase6_simultaneous_intervals']:
+        for name in ['fig1_variance_shares','level1_primary','level1_sensitivity','phase6_simultaneous_intervals','two_level_framework','session_retrieval_release']:
             subprocess.run(['pdftoppm','-r','165','-png','-singlefile',
                             str(a.figures/f'{name}.pdf'),str(t/name)],check=True)
         def start(k,kicker,title):
@@ -152,11 +152,9 @@ def main():
         d.callout('All 74 originally reserved IDs were excluded from Level 1.')
         d.end()
 
-        start(3,'Study design','Two tasks with different held-out units')
-        d.inset('Level 1  /  held-out themes','Predict the raw mean arousal or valence of a new clip from a pretest panel.',56,144,407,165)
-        d.inset('Level 2  /  held-out participants','Predict individual day-2 arousal using stimulus expectations and ten earlier ratings.',497,144,407,165)
-        d.text('Level 1 compares fold mean, audiovisual, physiology and combined features. Level 2 tests added rest and evoked corrections on matching queries.',56,342,836,21)
-        d.callout('Compare errors within each matched panel.')
+        start(3,'Original study design','Two tasks with different held-out units')
+        d.image(t/'two_level_framework.png',55,112,850,291)
+        d.callout('Within each level, ask what physiology adds to information already available.')
         d.end()
 
         start(4,'Rating structure','Viewers agree on clips they have seen')
@@ -183,27 +181,31 @@ def main():
         d.callout('The interval crosses zero. Valence showed no established gain.')
         d.end()
 
-        start(7,'Level 1 sensitivity','Separate viewers, same direction')
-        d.image(t/'level1_sensitivity.png',52,123,620,292)
-        d.text('Disjoint viewers',677,142,226,19,TEAL,True)
-        d.text('201 videos\nArousal change −0.036\n[−0.113, +0.038]',677,188,225,19,INK,False,27)
-        d.text('Sensitivity intervals are pointwise.',677,306,222,16,MUTED)
-        d.callout('Five- and ten-donor subsets did not reproduce the favorable arousal estimate.')
+        start(7,'Original calibration method','Cross-Day Residual Adaptation')
+        d.inset('What the model adds','Stimulus expectation\nShrunken rating tendency',56,130,407,144)
+        d.inset('Physiological corrections','Population residual\nPersonalized ridge slope',497,130,407,144)
+        d.text('Historical reserved V1',56,299,848,18,TEAL,True)
+        d.text('19 held IDs · 742 queries · 10 previous-day ratings',56,330,842,23,INK,True)
+        d.text('Ratings 1.6604 → neural CDRA 1.6510 MAE\nPaired change −0.0094 [−0.0490, +0.0340]',56,366,848,20)
+        d.callout('CDRA established a calibration test. Reliable superiority was not established.')
         d.end()
 
-        start(8,'Level 2 methods','Six phases of cross-day evaluation')
-        d.inset('Phases 1–3','Timing and references\nEEG architecture comparisons\nShrinkage and selection checks',56,131,407,177)
-        d.inset('Phases 4–6','EEG representations\nRest conditioning and alignment\nSession and evoked corrections',497,131,407,177)
-        d.text('61 held participants and 2,416 matched day-2 queries. Three outer participant folds with one inner holdout each.',56,337,830,23,INK,True)
-        d.callout('The ratings reference uses ten previous-day ratings.')
+        start(8,'Six phases and representation diagnostics','Session information in EEG representations')
+        d.text('Ten initial fits',56,142,350,21,TEAL,True)
+        d.text('Five EEG architectures, each with direct and stimulus-residual objectives.',56,181,345,20)
+        d.text('LaBraM adaptation',56,252,348,21,TEAL,True)
+        d.text('Cached embeddings, attention pooling, partial tuning, LoRA and rest conditioning.',56,289,350,19)
+        d.image(t/'session_retrieval_release.png',414,140,487,252)
+        d.callout('Session retrieval measures information used by a probe. Its source is unresolved.')
         d.end()
 
-        start(9,'Frozen Phase 6','No candidate met the stopping rule')
-        d.image(t/'phase6_simultaneous_intervals.png',54,148,622,221)
-        d.text('Participant-macro MAE',692,145,214,17,TEAL,True)
-        d.text('1.572667  ratings\n1.571220  rest EEG',692,187,220,17,INK,True,32)
-        d.text('Rest minus ratings\n[−0.01150, +0.00861]',692,281,220,17,INK,False,25)
-        d.callout('Simultaneous upper bounds had to be below −0.05 against both references.')
+        start(9,'Evaluation controls','Two ways to test what a model learned')
+        d.image(t/'phase6_simultaneous_intervals.png',54,139,560,218)
+        d.text('Phase 6 · 61 IDs / 2,416 queries',628,125,280,16,TEAL,True)
+        d.text('1.572667  ratings\n1.571220  rest EEG\n[−0.01150, +0.00861]',628,155,278,17,INK,True,24)
+        d.text('EmoEEG-MC diagnostic',628,254,279,17,TEAL,True)
+        d.text('Target-selected C: +13.14 pp binary, +7.66 pp seven-class. Original tuning remains unresolved.',628,288,271,17)
+        d.callout('No Phase 6 candidate passed the simultaneous −0.05-point gate.')
         d.end()
 
         start(10,'Practical implications','Start with the strongest available reference')

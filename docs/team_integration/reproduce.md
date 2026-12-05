@@ -21,3 +21,7 @@ python presentation/build_deck.py paper/figures presentation/narration.md out/pr
 ```
 
 All 66 repository CPU tests passed at finalization. The organizer's sample command wrote one `rest_quality.json` summary. The hosted workflow is manually dispatched. Local sample success verifies the entrypoint and bounded rest QC only. Full hosted execution and Level 1 or CDRA scoring through the organizer runner were outside this check.
+
+## Release communication
+
+The [contribution matrix](contribution_matrix.md), [methodology audit](methodology_audit.md) and [related work](novelty_and_related_work.md) distinguish historical V1, reused development evaluations and the held-theme study. Render the paper with Tectonic from the paper directory. The checked-in framework and session-retrieval figures are submission assets. The latter can be regenerated with `presentation/release_figures.py` from the saved authorized Phase 5 probe aggregate. The ten-slide deck and four separate backup slides use the saved figures. Use `presentation/build_backup.py out/Team11_Jury_Backup_Slides.pdf` to rebuild the backup slides after creating the output directory.
