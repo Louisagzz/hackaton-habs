@@ -1,0 +1,100 @@
+{
+  "media": {
+    "revision": "3fea05994e17494a4da6b1d50ad7b7e8d4cdb096",
+    "assets": 256,
+    "verified": 256,
+    "bytes": 4227106938
+  },
+  "sensory": {
+    "opening_10.25_s": {
+      "decoded_files": 256,
+      "complete_six_features": 256,
+      "files_without_audio_features": 0,
+      "decode_errors": 0,
+      "fps_available": 256,
+      "duration_available": 256
+    },
+    "opening_8_s": {
+      "decoded_files": 256,
+      "complete_six_features": 256,
+      "files_without_audio_features": 0,
+      "decode_errors": 0,
+      "fps_available": 256,
+      "duration_available": 256
+    },
+    "catalog_assets": 256,
+    "dev_rated_videos": 252,
+    "development_rating_ids": 108
+  },
+  "stored_media_metadata_checks": {
+    "fps_matches_within_0.05": 256,
+    "duration_matches_within_0.25_s": 256,
+    "case_normalized_join_count": 0
+  },
+  "physiology": {
+    "sessions": 226,
+    "development_ids": 108,
+    "total_cached_events": 11352,
+    "quality_counts": {
+      "records_at_1000.0_hz": 223,
+      "compact_valid_events": 11001,
+      "cached_ineligible_window": 351,
+      "records_at_999.0_hz": 2,
+      "records_at_998.0_hz": 1
+    },
+    "cached_timing_reasons": {
+      "exploratory_onset_window": 11001,
+      "window_exceeds_end_marker": 351
+    },
+    "cached_gsr_available": 8118,
+    "cached_resp_available": 11001,
+    "marker_duration_quantiles_s": [
+      9.0,
+      9.970000000000027,
+      10.25399999999999,
+      10.354,
+      10.617999999999938
+    ]
+  },
+  "duplicate_media": {
+    "distinct_payloads": 256,
+    "duplicate_extras": 0
+  },
+  "catalog_mapping": {
+    "verified_media_names": 256,
+    "canonical_catalog_names": 256,
+    "rated_stimuli": 252,
+    "rated_stimuli_absent_from_catalog": 0,
+    "catalog_assets_without_paired_ratings": 4,
+    "catalog_assets_without_verified_media": 0
+  },
+  "gsr_quality": {
+    "eligible_gsr_false_on_valid_windows": 2883,
+    "gsr_failure_reason_counts": {
+      "GSR:calibration_clipping": 1002,
+      "GSR:GSR:nonfinite_flat_or_rails": 1881
+    },
+    "development_valid_rating_rows": 10296,
+    "development_distinct_rater_ids": 108
+  },
+  "ecg_spotcheck": {
+    "recordings_spot_checked": 12,
+    "cohorts": 3,
+    "counts": {
+      "windows_spot_checked": 36,
+      "original_heuristic_produced_plausible_rr_features": 36
+    },
+    "reference_heartbeat_annotations_available": false,
+    "included_in_models": false
+  },
+  "sensory_decode_parity": {
+    "10.25": {
+      "assets": 256,
+      "measurements_identical": true
+    },
+    "8": {
+      "assets": 256,
+      "measurements_identical": true
+    }
+  }
+}

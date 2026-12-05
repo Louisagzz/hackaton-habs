@@ -1,5 +1,7 @@
 # HABS Team 11 — Cross-day prediction of self-reported arousal
 
+The [team integration](docs/team_integration/README.md) adds a separate population-level sensory and physiology study on held-out video themes. The original six-phase individual study remains below.
+
 Does physiology available by prediction time improve next-session arousal prediction beyond a video or theme reference and a few of the participant’s previous ratings? Session and stimulus signatures can make an EEG model look predictive even when its trial-aligned information adds little. We studied that distinction with matched queries, population-level and personalized references, and explicit alignment controls.
 
 **Result.** Rest conditioning improved several neural comparators. It did not establish incremental value over previous-day ratings. On the frozen Phase 6 panel of 61 participants and 2,416 queries, ratings scored 1.572667 participant-macro MAE and rest EEG scored 1.571220. The simultaneous 95% difference interval was [−0.01150, +0.00861]. None of five candidates met the Phase 6 gate against both stimulus and ratings. The program stopped at Phase 6.
