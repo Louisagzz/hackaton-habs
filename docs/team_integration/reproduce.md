@@ -11,3 +11,13 @@ Install `analysis/requirements.txt` in a CPU environment. Set `OPENBLAS_NUM_THRE
 5. The release-wide ratings-only replay is separate. Set `common.OUT`, `common.FIG` and `common.TAB` to an independent output directory and call `ratings.main(Path('.../labels_train.csv'))`. Keep the author scripts and original outputs. The historical table reproduces byte for byte under this replay.
 
 Do not rerun or retune Level 2. Keep private media, raw ratings, row-level feature and sensory tables, names of stimuli, and donor assignments in controlled storage. [Dataset-use agreement](https://huggingface.co/datasets/HABSteam/multimodal-eeg-emotion)
+
+## Frozen aggregate verification and presentation
+
+The measured Level 1 comparison and Level 2 stopping decision are final. To verify the archived aggregates, check `docs/team_integration/SHA256SUMS`. You can render the Level 1 tables from the saved `level1_results.json` using `analysis/render_level1.py`, with no model fitting. The manuscript includes the unmodified frozen Phase 6 interval figure. The presentation renderer requires Python, `python-pptx`, `reportlab`, Pillow, and `pdftoppm`.
+
+```bash
+python presentation/build_deck.py paper/figures presentation/narration.md out/presentation
+```
+
+All 66 repository CPU tests passed at finalization. The organizer's sample command wrote one `rest_quality.json` summary. The hosted workflow is manually dispatched. Local sample success verifies the entrypoint and bounded rest QC only. Full hosted execution and Level 1 or CDRA scoring through the organizer runner were outside this check.

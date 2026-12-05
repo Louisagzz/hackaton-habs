@@ -1,6 +1,6 @@
 # Team 11 integration
 
-This branch combines Louis's population-level sensory analysis with the completed cross-day individual prediction study. The [combined paper](../../paper/main.pdf) and [aggregate Level 1 report](level1_report.md) present the matched four-arm evaluation. See the [analysis rules](protocol.md) and [reproducibility instructions](reproduce.md).
+This branch combines Louis's population-level sensory analysis with the completed cross-day individual prediction study. The [combined paper](../../paper/main.pdf) and [aggregate Level 1 report](level1_report.md) present the matched four-arm evaluation. See the [analysis rules](protocol.md) and [reproducibility instructions](reproduce.md). The [presentation files](paper_and_presentation.md) and [final checklist](Submission_Checklist.md) are ready for team review.
 
 | Research level | Question | Held-out unit |
 |---|---|---|
