@@ -486,7 +486,7 @@ Generated: {r['generated_at']}. Branch: `feature/qaisar-multimodal-eda`.
 
 ## Completed
 
-- Verified gpuserver1-master, repository and feature branch; reviewed the existing
+- Verified the research environment, repository and feature branch; reviewed the existing
   staged artifacts without modifying the index. No commit, push, merge or rebase.
 - Verified four CSVs and all 596 local PREPROCESSED JSONs. All 600 input cache stamps
   match the pinned revision; recorded local hashes, source hashes and package versions.

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the Team 11 paper and repository."
+title: "What Does Physiology Add?"
+authors:
+  - family-names: Qaisar
+    given-names: Muhammad
+    affiliation: "Université Paris-Saclay, France"
+  - family-names: Agazzi
+    given-names: Louis
+    affiliation: "École des Ponts ParisTech, France"
+  - family-names: Sais
+    given-names: Ilyes
+    affiliation: "Université Paris-Saclay, France"
+  - family-names: Sarfraz
+    given-names: Eman
+    affiliation: "Université Paris-Saclay, France"
+repository-code: "https://github.com/Louisagzz/hackaton-habs"

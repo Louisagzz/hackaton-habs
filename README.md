@@ -1,8 +1,10 @@
 # What Does Physiology Add?
 
-**HABS Neuro-AI Hackathon 2026 · Team 11** — Louis Agazzi, Muhammad Qaisar, Ilyes Sais, Eman Sarfraz
+**HABS Neuro-AI Hackathon 2026 · Team 11** — Muhammad Qaisar¹, Louis Agazzi², Ilyes Sais¹, Eman Sarfraz¹
 
 HABS records the brain and body of a small panel watching a video. Recording is expensive, so it is only worth it if it reveals something that cheaper information does not. Two pieces of cheap information are always available: the video file itself, from which brightness, motion and loudness can be computed for free, and what people say when asked. We test whether physiology beats them.
+
+¹ Université Paris-Saclay, France · ² École des Ponts ParisTech, France
 
 ## The two questions
 
@@ -17,6 +19,10 @@ HABS records the brain and body of a small panel watching a video. Recording is 
 | Physiology added | Panel-average EEG and respiration | The viewer's EEG, respiration, skin conductance |
 | Held out | Whole video themes | Whole participants |
 
+## Scientific contributions
+
+Team 11 developed a two-level evaluation that controls for audiovisual features when predicting panel ratings and for prior ratings when predicting an individual's later-day arousal. The study also introduced Cross-Day Residual Adaptation (CDRA), compared EEG architectures and LaBraM adaptations, tested resting-state and stimulus-evoked signals separately, and quantified target-side model-selection bias on EmoEEG-MC. The [contribution matrix](level1/results/contribution_matrix.md) records the methods, evaluation panels, results and limitations.
+
 ## Results
 
 - **Level 1** (244 videos, 84 themes): adding panel physiology lowered the arousal error from 0.936 to 0.885 rating points (difference −0.051, 95% interval [−0.123, +0.022]), a favourable but inconclusive trend. No model predicted the valence of unseen themes.
@@ -28,10 +34,12 @@ Ratings themselves are cheap and reliable: about eight viewers give a reliabilit
 
 | | |
 |---|---|
-| Paper | [`paper/main.pdf`](paper/main.pdf) · earlier compact draft [`paper/main_compact.pdf`](paper/main_compact.pdf) |
+| Paper | [`paper/main.pdf`](paper/main.pdf) · [citation metadata](CITATION.cff) |
 | Slides | [`presentation/Team11_Presentation.pdf`](presentation/Team11_Presentation.pdf) · editable [`.pptx`](presentation/Team11_Presentation.pptx) · [backup slides](presentation/Team11_Jury_Backup_Slides.pdf) |
 | Level 1 results | [`level1/results/level1_report.md`](level1/results/level1_report.md) |
 | Level 2 results | [`level2/results/master_scientific_report.md`](level2/results/master_scientific_report.md) |
+
+The [submitted repository revision](https://github.com/Louisagzz/hackaton-habs/tree/71e33e7c71fe5dfbb5c66607331d48af52d9a7cb) preserves the paper and the earlier compact draft. Louis Agazzi’s [original Question 1 analysis guide](https://github.com/Louisagzz/hackaton-habs/blob/cbcb6c7140180822e6d4cb7f11c3d2588a45e614/analysis/README.md) records the initial panel and individual analyses.
 
 ## How to read this repository
 
@@ -80,7 +88,7 @@ Six phases, each a more complex attempt to beat the rating reference: references
 | The 66 unit tests (synthetic data) | |
 | `habs run --data ./sample --out ./out` | |
 
-The dataset terms keep recordings, clips, row-level ratings and derived per-trial tables out of public storage, so the model fits ran on a separate machine and only aggregate results are committed.
+The [HABS data-use agreement](https://huggingface.co/datasets/HABSteam/multimodal-eeg-emotion) governs access to the research corpus. Keep research recordings, clips, row-level ratings and derived per-trial tables in authorized storage. The repository includes aggregate research results and the organizer-provided public smoke-test sample.
 
 ## Setup and tests
 
@@ -102,4 +110,4 @@ python -m pip install 'habs-hack @ git+https://github.com/HABS-BRAIN/habs-hack@m
 habs run --data ./sample --out ./out
 ```
 
-The submission workflow reads the team credential from the repository secret `HABS_KEY`.
+Build the five-page paper with `cd paper && tectonic main.tex`. The submission workflow runs on manual dispatch and reads the team credential from the repository secret `HABS_KEY`.
