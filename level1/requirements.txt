@@ -1,0 +1,3 @@
+-r ../level2/requirements.txt
+statsmodels==0.15.0
+av==19.0.2

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import sys
 
-DEVELOPMENT = Path(__file__).resolve().parent / 'scripts' / 'development'
+DEVELOPMENT = Path(__file__).resolve().parent / 'level2'
 sys.path.insert(0, str(DEVELOPMENT))
 from crossday_portable import rest_session_checks
 

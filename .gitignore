@@ -42,7 +42,7 @@ credentials.*.json
 
 # Machine-specific operations and restricted research products.
 /watch_*
-/scripts/development/habs_gpu_handoff.py
+/level2/habs_gpu_handoff.py
 *.npy
 *.npz
 *.joblib
