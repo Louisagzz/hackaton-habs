@@ -1,6 +1,6 @@
 # What Does Physiology Add?
 
-**HABS Neuro-AI Hackathon 2026 · Team 11** — Louis Agazzi, Muhammad Qaisar, Ilyes Sais, Moncef Azzouz
+**HABS Neuro-AI Hackathon 2026 · Team 11** — Louis Agazzi, Muhammad Qaisar, Ilyes Sais, Eman Sarfraz
 
 HABS records the brain and body of a small panel watching a video. Recording is expensive, so it is only worth it if it reveals something that cheaper information does not. Two pieces of cheap information are always available: the video file itself, from which brightness, motion and loudness can be computed for free, and what people say when asked. We test whether physiology beats them.
 
@@ -28,7 +28,7 @@ Ratings themselves are cheap and reliable: about eight viewers give a reliabilit
 
 | | |
 |---|---|
-| Paper | [`paper/main_v2.pdf`](paper/main_v2.pdf) (explanatory version) · [`paper/main.pdf`](paper/main.pdf) (compact version) |
+| Paper | [`paper/main.pdf`](paper/main.pdf) · earlier compact draft [`paper/main_compact.pdf`](paper/main_compact.pdf) |
 | Slides | [`presentation/Team11_Presentation.pdf`](presentation/Team11_Presentation.pdf) · editable [`.pptx`](presentation/Team11_Presentation.pptx) · [backup slides](presentation/Team11_Jury_Backup_Slides.pdf) |
 | Level 1 results | [`level1/results/level1_report.md`](level1/results/level1_report.md) |
 | Level 2 results | [`level2/results/master_scientific_report.md`](level2/results/master_scientific_report.md) |
