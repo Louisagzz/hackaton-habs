@@ -39,9 +39,6 @@ credentials.*.json
 *.safetensors
 /outputs/
 /reports/
-/.codex/
-/AGENTS.md
-/RTK.md
 
 # Machine-specific operations and restricted research products.
 /watch_*

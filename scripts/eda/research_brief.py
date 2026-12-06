@@ -263,7 +263,7 @@ aggregate plots have no participant IDs but are internal until reviewed for publ
 sharing. They are not automatically public because they are aggregated.
 
 The pre-existing index includes restricted/unreviewed report artifacts and local
-Codex files. It was left untouched. Ignore rules do not remove those staged files.
+tool configuration files. It was left untouched. Ignore rules do not remove those staged files.
 No commit/push/merge/rebase, submission change, team-key change or GPU job occurred.
 """
     (out/'data_quality.md').write_text(quality)

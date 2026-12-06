@@ -117,7 +117,7 @@ def check():
     allow=['.gitignore']+[str(p.relative_to(ROOT)) for p in source if str(p.relative_to(ROOT)) not in excluded]
     (OUT/'public_source_allowlist.txt').write_text('\n'.join(allow)+'\n')
     (OUT/'reviewed_sources_internal.json').write_text(json.dumps(review,indent=2)+'\n')
-    for name in ('data/labels_train.csv','reports/research/phase4b_decision.md','.codex/hooks.json','AGENTS.md','RTK.md','graphify-out/graph.json'):
+    for name in ('data/labels_train.csv','reports/research/phase4b_decision.md','graphify-out/graph.json'):
         r=subprocess.run(['git','check-ignore','--no-index','--quiet',name],cwd=ROOT)
         assert r.returncode==0,name
     dependency=subprocess.run(['uv','pip','check','--python',sys.executable],cwd=ROOT,capture_output=True,text=True)

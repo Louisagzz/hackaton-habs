@@ -1,10 +1,21 @@
-# Team 11 integration
+# Level 1 results and documentation
 
-This branch combines Louis's population-level sensory analysis with the completed cross-day individual prediction study. The [combined paper](../../paper/main.pdf) and [aggregate Level 1 report](level1_report.md) present the matched four-arm evaluation. See the [analysis rules](protocol.md) and [reproducibility instructions](reproduce.md). The [contribution matrix](contribution_matrix.md), [methodology audit](methodology_audit.md), and [related work](novelty_and_related_work.md) document the release. The [presentation files](paper_and_presentation.md) and [final checklist](Submission_Checklist.md) are ready for team review.
+Population-level question: does the physiology of a viewing panel improve the prediction of the mean ratings of a video from an unseen theme, beyond six audiovisual features?
 
-| Research level | Question | Held-out unit |
-|---|---|---|
-| Level 1 | Does physiology from a pretest panel improve predictions of the mean ratings of an unseen video beyond its measured audiovisual properties? | Video theme. The disjoint-viewer analysis also separates physiology donors from rating targets |
-| Level 2 | Does physiology improve later-session individual arousal predictions after accounting for stimulus and previous ratings? | Participant. The Phase 6 stopping rule and its results are preserved |
+| File | Content |
+|---|---|
+| [level1_report.md](level1_report.md) | Results: primary comparison, sensitivity panels, coverage and limits |
+| [protocol.md](protocol.md) | Analysis rules fixed before fitting: inclusion, folds, models, metrics |
+| [reproduce.md](reproduce.md) | Commands to rerun Level 1 and rebuild the paper tables and figures |
+| [matched_comparisons.csv](matched_comparisons.csv) | MAE, RMSE, R² and Spearman of the four models on every panel |
+| [level1_results.json](level1_results.json) | Same results with bootstrap and simultaneous intervals |
+| [coverage_level1.json](coverage_level1.json) | Number of videos, themes, donors and raters per panel |
+| [methodology_audit.md](methodology_audit.md) | Check of splits, leakage and inference for both levels |
+| [contribution_matrix.md](contribution_matrix.md) | Each contribution with its evidence and code |
+| [novelty_and_related_work.md](novelty_and_related_work.md) | Related work and how this study differs |
+| [SHA256SUMS](SHA256SUMS) | Checksums of the aggregate files, paper and slides |
 
-The same two parent feature branches remain intact. Historical sensory, physiology and individual analysis code is retained with attribution. This branch uses a separate Level 1 evaluation module and leaves the organizer-facing rest QC entrypoint in place. The archive contains only approved aggregate evidence, implementation source and study documentation. Source media, participant-level artifacts and private input manifests remain local.
+| Level | Held-out unit |
+|---|---|
+| 1 · Population | Video theme; a stricter check also separates physiology donors from rating viewers |
+| 2 · Individual | Participant; see [docs/research](../research/README.md) |

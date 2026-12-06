@@ -1,8 +1,0 @@
-# Presentation evidence
-
-1. **Start with the difference in questions.** Level 1 holds out video themes and estimates the raw mean ratings of an audience. Level 2 holds out participants and predicts each person's later-session arousal. Neither result establishes emotion decoding.
-2. **Show the ratings foundation.** The reproduced ratings-only decomposition attributed 31.5% of arousal variance and 74.0% of valence variance to videos. Same-catalog rating agreement does not imply prediction on unseen themes. [Variance figure](../../paper/figures/fig1_variance_shares.pdf)
-3. **Show the held-out test.** On 244 videos across 84 themes, arousal MAE was 0.936 with audiovisual features and 0.885 with both feature blocks. The difference was −0.051 [−0.123, +0.022], simultaneous 95%. Valence did not show an incremental gain. The 201-video disjoint-viewer check gave an arousal difference of −0.036 [−0.113, +0.038], pointwise. [Primary model figure](../../paper/figures/level1_primary.pdf) · [Sensitivity figure](../../paper/figures/level1_sensitivity.pdf)
-4. **Close with the frozen Level 2 result.** Ratings scored 1.572667 versus 1.571220 for rest EEG, with simultaneous interval [−0.01150, +0.00861] for the difference. No Level 2 model passed its stopping criterion. Absolute errors cannot be compared between the two levels.
-
-The physiological contribution looks more promising for population arousal than for valence or for cross-day individual ratings under these protocols. Unmeasured sensory properties and the construction of the donor and target panels remain possible explanations. Keep this distinction in the figure captions and spoken presentation.

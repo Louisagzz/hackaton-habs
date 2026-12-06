@@ -12,16 +12,12 @@ Install `analysis/requirements.txt` in a CPU environment. Set `OPENBLAS_NUM_THRE
 
 Do not rerun or retune Level 2. Keep private media, raw ratings, row-level feature and sensory tables, names of stimuli, and donor assignments in controlled storage. [Dataset-use agreement](https://huggingface.co/datasets/HABSteam/multimodal-eeg-emotion)
 
-## Frozen aggregate verification and presentation
+## Frozen aggregate verification
 
-The measured Level 1 comparison and Level 2 stopping decision are final. To verify the archived aggregates, check `docs/team_integration/SHA256SUMS`. You can render the Level 1 tables from the saved `level1_results.json` using `analysis/render_level1.py`, with no model fitting. The manuscript includes the unmodified frozen Phase 6 interval figure. The presentation renderer requires Python, `python-pptx`, `reportlab`, Pillow, and `pdftoppm`.
+The measured Level 1 comparison and Level 2 stopping decision are final. To verify the archived aggregates, check `docs/team_integration/SHA256SUMS`. You can render the Level 1 tables from the saved `level1_results.json` using `analysis/render_level1.py`, with no model fitting. The manuscript includes the unmodified frozen Phase 6 interval figure.
 
-```bash
-python presentation/build_deck.py paper/figures presentation/narration.md out/presentation
-```
+All 66 repository CPU tests pass. The organizer's sample command writes one `rest_quality.json` summary. The hosted workflow is manually dispatched. Local sample success verifies the entrypoint and bounded rest QC only. Full hosted execution and Level 1 or CDRA scoring through the organizer runner were outside this check.
 
-All 66 repository CPU tests passed at finalization. The organizer's sample command wrote one `rest_quality.json` summary. The hosted workflow is manually dispatched. Local sample success verifies the entrypoint and bounded rest QC only. Full hosted execution and Level 1 or CDRA scoring through the organizer runner were outside this check.
+## Related documents
 
-## Release communication
-
-The [contribution matrix](contribution_matrix.md), [methodology audit](methodology_audit.md) and [related work](novelty_and_related_work.md) distinguish historical V1, reused development evaluations and the held-theme study. Render the paper with Tectonic from the paper directory. The checked-in framework and session-retrieval figures are submission assets. The latter can be regenerated with `presentation/release_figures.py` from the saved authorized Phase 5 probe aggregate. The ten-slide deck and four separate backup slides use the saved figures. Use `presentation/build_backup.py out/Team11_Jury_Backup_Slides.pdf` to rebuild the backup slides after creating the output directory.
+The [contribution matrix](contribution_matrix.md), [methodology audit](methodology_audit.md) and [related work](novelty_and_related_work.md) distinguish historical V1, reused development evaluations and the held-theme study. Render the paper with Tectonic from the paper directory. The framework and session-retrieval figures are regenerated with `python analysis/paper_figures.py <phase5 probe aggregate JSON> paper/figures`. The ten-slide deck and the four backup slides use the saved figures.
